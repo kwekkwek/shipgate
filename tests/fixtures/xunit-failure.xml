@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="2" failures="1" time="0.11">
+    <testcase classname="SpikeTests.SpikeTests" name="testPasses" time="0.001"/>
+    <testcase classname="SpikeTests.SpikeTests" name="testFails" time="0.002">
+      <failure message="XCTAssertEqual failed: (&quot;2&quot;) is not equal to (&quot;3&quot;)"/>
+    </testcase>
+  </testsuite>
+</testsuites>

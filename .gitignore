@@ -1,0 +1,10 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# local scratch — run artifacts live under $TMPDIR/ios-validate/, not here,
+# but keep an escape hatch for local experiments
+scratch/

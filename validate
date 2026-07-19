@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""ios-validate — validation harness so coding agents can verify iOS work.
+
+Tiers: quick (SwiftLint + build), full (+ unit tests), ui (+ snapshot tests).
+The build system is auto-detected (tuist, bazel, xcodebuild, spm); see
+ios_validate/ for the detector, adapters, stages, and reporter.
+
+Exit codes: 0 = pass, 1 = validation failures, 2 = harness/usage error.
+"""
+
+# ---- CONFIG -----------------------------------------------------------------
+SCHEME = ""  # hardcode your scheme here; "" = $IOS_VALIDATE_SCHEME, else auto-detect
+CONTAINER = ""  # path to .xcworkspace/.xcodeproj; "" = auto-discover (forces xcodebuild)
+DESTINATION = "generic/platform=iOS Simulator"
+MAX_ISSUES_SHOWN = 20
+# -----------------------------------------------------------------------------
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ios_validate.cli import main
+
+main({
+    "scheme": SCHEME,
+    "container": CONTAINER,
+    "destination": DESTINATION,
+    "max_issues": MAX_ISSUES_SHOWN,
+})

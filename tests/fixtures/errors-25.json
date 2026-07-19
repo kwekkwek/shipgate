@@ -1,0 +1,159 @@
+{
+  "actionTitle": "Build \"MyApp\"",
+  "status": "failed",
+  "errorCount": 25,
+  "warningCount": 0,
+  "errors": [
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 1",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File01.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=1&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=1"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 2",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File02.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=2&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=2"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 3",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File03.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=3&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=3"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 4",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File04.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=4&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=4"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 5",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File05.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=5&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=5"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 6",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File06.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=6&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=6"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 7",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File07.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=7&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=7"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 8",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File08.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=8&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=8"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 9",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File09.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=9&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=9"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 10",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File10.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=10&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=10"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 11",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File11.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=11&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=11"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 12",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File12.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=12&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=12"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 13",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File13.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=13&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=13"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 14",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File14.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=14&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=14"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 15",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File15.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=15&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=15"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 16",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File16.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=16&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=16"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 17",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File17.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=17&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=17"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 18",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File18.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=18&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=18"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 19",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File19.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=19&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=19"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 20",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File20.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=20&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=20"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 21",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File21.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=21&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=21"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 22",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File22.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=22&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=22"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 23",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File23.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=23&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=23"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 24",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File24.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=24&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=24"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find symbol number 25",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/File25.swift#CharacterRangeLen=0&EndingColumnNumber=4&EndingLineNumber=25&LocationEncoding=1&StartingColumnNumber=4&StartingLineNumber=25"
+    }
+  ],
+  "warnings": []
+}

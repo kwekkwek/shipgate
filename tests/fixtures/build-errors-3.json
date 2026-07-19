@@ -1,0 +1,34 @@
+{
+  "actionTitle": "Build \"MyApp\"",
+  "status": "failed",
+  "errorCount": 3,
+  "warningCount": 1,
+  "errors": [
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "cannot find 'viewModel' in scope",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/ContentView.swift#CharacterRangeLen=0&EndingColumnNumber=5&EndingLineNumber=11&LocationEncoding=1&StartingColumnNumber=5&StartingLineNumber=11"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "expected '}' at end of brace statement",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/ContentView.swift#CharacterRangeLen=0&EndingColumnNumber=0&EndingLineNumber=41&LocationEncoding=1&StartingColumnNumber=0&StartingLineNumber=41"
+    },
+    {
+      "issueType": "Swift Compiler Error",
+      "message": "value of type 'Task' has no member 'dueDate'",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/Model.swift#CharacterRangeLen=0&EndingColumnNumber=14&EndingLineNumber=7&LocationEncoding=1&StartingColumnNumber=14&StartingLineNumber=7"
+    }
+  ],
+  "warnings": [
+    {
+      "issueType": "Swift Compiler Warning",
+      "message": "initialization of immutable value 'x' was never used",
+      "targetName": "MyApp",
+      "sourceURL": "file:///Users/dev/MyApp/Sources/App/Model.swift#CharacterRangeLen=0&EndingColumnNumber=0&EndingLineNumber=2&LocationEncoding=1&StartingColumnNumber=0&StartingLineNumber=2"
+    }
+  ]
+}
