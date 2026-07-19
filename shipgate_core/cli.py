@@ -5,7 +5,9 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 
+from . import __version__
 from .adapters.xcodebuild import parse_build_results
 from .detector import detect_adapter
 from .reporter import build_result, render
@@ -23,7 +25,7 @@ def run_fixture(path, tier, as_json, max_shown):
             data = json.loads(text)
             issues = (parse_swiftlint(data) if isinstance(data, list)
                       else parse_build_results(data))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, json.JSONDecodeError, ParseError) as exc:
         die_harness(f"cannot read fixture {path}: {exc}")
     render(build_result(tier, "fixture", issues, [], {}, max_shown=max_shown),
            as_json)
@@ -34,9 +36,11 @@ def main(config):
         prog="shipgate",
         description="Validation harness for iOS work. Exit codes: 0 pass, "
                     "1 validation failures, 2 harness/usage error.")
-    parser.add_argument("tier", choices=sorted(TIERS, key=len),
+    parser.add_argument("tier", choices=list(TIERS),
                         help="quick: lint + build; full: + unit tests; "
                              "ui: + snapshot tests")
+    parser.add_argument("--version", action="version",
+                        version=f"shipgate {__version__}")
     parser.add_argument("--json", action="store_true",
                         help="emit structured JSON instead of text")
     parser.add_argument("--dry-run", action="store_true",

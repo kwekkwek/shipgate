@@ -15,12 +15,17 @@ def parse_build_results(data):
     """Parse `xcresulttool get build-results` JSON (Xcode 16+ schema:
     top-level `errors`/`warnings` arrays, location in each issue's
     sourceURL fragment)."""
+    if not isinstance(data, dict):
+        return []
     issues = []
     for severity, key in (("error", "errors"), ("warning", "warnings")):
-        for item in data.get(key) or []:
+        items = data.get(key)
+        for item in items if isinstance(items, list) else []:
+            if not isinstance(item, dict):
+                continue
             file, line, col = "<unknown>", 0, 0
             url = item.get("sourceURL") or ""
-            if url:
+            if isinstance(url, str) and url:
                 parsed = urllib.parse.urlparse(url)
                 if parsed.path:
                     file = relativize(parsed.path)
@@ -28,10 +33,13 @@ def parse_build_results(data):
                 # Fragment values are 0-indexed (LocationEncoding=1);
                 # unverified against a real bundle — see the false-PASS
                 # guard in build().
-                if "StartingLineNumber" in frag:
-                    line = int(frag["StartingLineNumber"][0]) + 1
-                if "StartingColumnNumber" in frag:
-                    col = int(frag["StartingColumnNumber"][0]) + 1
+                try:
+                    if "StartingLineNumber" in frag:
+                        line = int(frag["StartingLineNumber"][0]) + 1
+                    if "StartingColumnNumber" in frag:
+                        col = int(frag["StartingColumnNumber"][0]) + 1
+                except (ValueError, TypeError):
+                    line, col = line or 0, col or 0
             issues.append({
                 "file": file, "line": line, "col": col,
                 "severity": severity,
@@ -97,7 +105,11 @@ class XcodebuildAdapter(Adapter):
                     self.container_flag(container), str(container)])
         if proc.returncode != 0:
             die_harness(f"xcodebuild -list failed:\n{proc.stderr.strip()}")
-        data = json.loads(proc.stdout)
+        try:
+            data = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            die_harness("xcodebuild -list did not emit JSON — set SCHEME in "
+                        "./shipgate or export SHIPGATE_SCHEME")
         schemes = (data.get("workspace") or data.get("project") or {}).get("schemes") or []
         if len(schemes) == 1:
             return schemes[0]

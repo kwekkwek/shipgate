@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: bash -n install.sh
+      - name: Test suite (with real swift-build e2e)
+        run: python3 -m unittest discover -s tests -v
+        env:
+          SHIPGATE_TEST_E2E: "1"
+      - name: Fixture battery smoke
+        run: |
+          ./shipgate --version
+          ./shipgate quick --parse-fixture tests/fixtures/clean.json
+          ! ./shipgate quick --parse-fixture tests/fixtures/errors-25.json

@@ -22,9 +22,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from shipgate_core.cli import main
 
-main({
-    "scheme": SCHEME,
-    "container": CONTAINER,
-    "destination": DESTINATION,
-    "max_issues": MAX_ISSUES_SHOWN,
-})
+try:
+    main({
+        "scheme": SCHEME,
+        "container": CONTAINER,
+        "destination": DESTINATION,
+        "max_issues": MAX_ISSUES_SHOWN,
+    })
+except KeyboardInterrupt:
+    print("shipgate: interrupted", file=sys.stderr)
+    sys.exit(130)

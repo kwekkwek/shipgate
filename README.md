@@ -98,7 +98,12 @@ naming the adapter and stage (see the adapter table above); a failed build
 skips the later stages.
 
 Flags: `--json` for structured output, `--dry-run` to print the exact
-commands without running them.
+commands without running them, `--version`.
+
+Environment variables: `SHIPGATE_SCHEME` (scheme override),
+`SHIPGATE_STAGE_TIMEOUT` (seconds before a hung build/test command is
+killed as a harness error; default 1800). Run artifacts under
+`$TMPDIR/shipgate/` are pruned automatically after 7 days.
 
 ## Output contract
 
@@ -178,7 +183,15 @@ adapter contract in `shipgate_core/adapters/base.py` is where each lands.
 
 ## Developing the harness itself
 
-Parser and output contract are testable without Xcode:
+The test suite is stdlib-only `unittest`; CI (`.github/workflows/ci.yml`)
+runs it on a macOS runner with the end-to-end tests enabled:
+
+```sh
+python3 -m unittest discover -s tests            # fast: parsers, reporter, detector, CLI (<1s)
+SHIPGATE_TEST_E2E=1 python3 -m unittest discover -s tests   # + real swift-build runs (~30s)
+```
+
+Individual pieces are also drivable by hand without Xcode:
 
 ```sh
 ./shipgate quick --parse-fixture tests/fixtures/build-errors-3.json   # exit 1, 3 errors + 1 warning
