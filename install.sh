@@ -1,6 +1,6 @@
 #!/bin/bash
-# Install the ios-validate harness into an iOS app repo.
-# Copies ./validate and .claude/skills/ios-validate/SKILL.md; never
+# Install the shipgate harness into an iOS app repo.
+# Copies ./shipgate and .claude/skills/shipgate/SKILL.md; never
 # overwrites existing files unless --force is given.
 set -euo pipefail
 
@@ -32,7 +32,7 @@ TARGET="$(cd "$TARGET" && pwd)"
 if ! ls "$TARGET"/*.xcworkspace "$TARGET"/*.xcodeproj >/dev/null 2>&1 \
    && [ ! -e "$TARGET/Package.swift" ] && [ ! -e "$TARGET/Project.swift" ] \
    && [ ! -e "$TARGET/MODULE.bazel" ] && [ ! -e "$TARGET/WORKSPACE" ]; then
-    echo "warning: no supported build system found in $TARGET (xcodeproj/xcworkspace, Package.swift, Project.swift, MODULE.bazel/WORKSPACE) — ./validate expects the app repo root" >&2
+    echo "warning: no supported build system found in $TARGET (xcodeproj/xcworkspace, Package.swift, Project.swift, MODULE.bazel/WORKSPACE) — ./shipgate expects the app repo root" >&2
 fi
 
 install_file() {
@@ -54,17 +54,17 @@ install_file() {
     cp "$src" "$dst"
 }
 
-echo "Installing ios-validate into $TARGET"
-install_file "$HERE/validate" "$TARGET/validate"
-chmod +x "$TARGET/validate"
-(cd "$HERE" && find ios_validate -name '*.py' -not -path '*/__pycache__/*') | while read -r rel; do
+echo "Installing shipgate into $TARGET"
+install_file "$HERE/shipgate" "$TARGET/shipgate"
+chmod +x "$TARGET/shipgate"
+(cd "$HERE" && find shipgate_core -name '*.py' -not -path '*/__pycache__/*') | while read -r rel; do
     install_file "$HERE/$rel" "$TARGET/$rel"
 done
-install_file "$HERE/.claude/skills/ios-validate/SKILL.md" \
-             "$TARGET/.claude/skills/ios-validate/SKILL.md"
+install_file "$HERE/.claude/skills/shipgate/SKILL.md" \
+             "$TARGET/.claude/skills/shipgate/SKILL.md"
 
 echo
 echo "Next steps:"
-echo "  cd $TARGET && ./validate quick"
-echo "  If the project has multiple schemes: export IOS_VALIDATE_SCHEME=YourScheme"
+echo "  cd $TARGET && ./shipgate quick"
+echo "  If the project has multiple schemes: export SHIPGATE_SCHEME=YourScheme"
 echo "  First real run: sanity-check one known error's file:line:col against Xcode's."

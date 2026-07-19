@@ -25,7 +25,7 @@ class TuistAdapter(Adapter):
     def preflight(self, notes):
         if self.delegate is None:
             die_harness("tuist project without a generated Xcode project — "
-                        "run: tuist generate, then rerun ./validate")
+                        "run: tuist generate, then rerun ./shipgate")
         notes.append("tuist project — using the generated Xcode project via xcodebuild")
         self.delegate.preflight(notes)
 

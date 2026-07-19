@@ -11,10 +11,10 @@
 
 - **This machine has no Xcode.app** (as of 2026-07-20): `xcode-select -p` →
   CommandLineTools, `mdfind` on Xcode's bundle ID finds nothing, `xcodebuild`
-  exits 72. Any e2e verification of `./validate` is impossible until Xcode is
+  exits 72. Any e2e verification of `./shipgate` is impossible until Xcode is
   installed and selected — verify with the fixtures under `tests/fixtures/`
   and `--dry-run` / `--parse-fixture` instead, and say so in reports.
-- **Unverified schema assumptions in `validate`** (check first thing once
+- **Unverified schema assumptions in `shipgate`** (check first thing once
   Xcode + the app repo exist): (1) `xcrun xcresulttool get build-results
   --path X` emits JSON with top-level `errors`/`warnings` arrays;
   (2) `sourceURL` fragment line/column values are 0-indexed (parser adds 1).

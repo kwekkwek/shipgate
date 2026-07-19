@@ -67,7 +67,7 @@ class XcodebuildAdapter(Adapter):
         if not found:
             die_harness("no .xcworkspace or .xcodeproj in the current "
                         "directory — run from the app repo root, or set "
-                        "CONTAINER in ./validate")
+                        "CONTAINER in ./shipgate")
         return found
 
     @staticmethod
@@ -87,7 +87,7 @@ class XcodebuildAdapter(Adapter):
                 "sudo xcode-select -s /Applications/Xcode.app/Contents/Developer")
 
     def resolve_scheme(self, allow_placeholder=False):
-        scheme = os.environ.get("IOS_VALIDATE_SCHEME") or self.config.get("scheme")
+        scheme = os.environ.get("SHIPGATE_SCHEME") or self.config.get("scheme")
         if scheme:
             return scheme
         if allow_placeholder:
@@ -104,7 +104,7 @@ class XcodebuildAdapter(Adapter):
         if not schemes:
             die_harness(f"no schemes found in {container.name} — create a shared scheme")
         die_harness(f"multiple schemes in {container.name}: {', '.join(schemes)} — "
-                    "set SCHEME in ./validate or export IOS_VALIDATE_SCHEME")
+                    "set SCHEME in ./shipgate or export SHIPGATE_SCHEME")
 
     def commands(self, scheme, xcresult):
         container = self.container()

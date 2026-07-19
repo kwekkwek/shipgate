@@ -11,7 +11,7 @@ EXIT_PASS, EXIT_FAIL, EXIT_HARNESS = 0, 1, 2
 
 
 def die_harness(message):
-    print(f"validate: harness error: {message}", file=sys.stderr)
+    print(f"shipgate: harness error: {message}", file=sys.stderr)
     sys.exit(EXIT_HARNESS)
 
 
@@ -27,7 +27,7 @@ def relativize(path):
 
 
 def make_scratch_dir():
-    scratch = (Path(tempfile.gettempdir()) / "ios-validate"
+    scratch = (Path(tempfile.gettempdir()) / "shipgate"
                / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}")
     scratch.mkdir(parents=True, exist_ok=True)
     return scratch

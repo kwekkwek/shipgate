@@ -1,7 +1,7 @@
-# ios-validate
+# shipgate
 
 A validation harness that lets Claude Code (or any coding agent) verify its
-own iOS work: `./validate quick` detects the repo's build system, runs
+own iOS work: `./shipgate quick` detects the repo's build system, runs
 SwiftLint and a build, reports errors as `file:line:col` from structured tool
 output, and exits 0 or 1 — so "the build passes" is a checked fact, not a
 claim. Ships with a Claude Code skill that makes the agent run validation
@@ -10,8 +10,8 @@ after every Swift edit and refuse to report "done" while it fails.
 ## Architecture
 
 ```
-validate                → entry point + CONFIG block
-ios_validate/
+shipgate                → entry point + CONFIG block
+shipgate_core/
 ├── detector.py         → figures out which build system you're on
 ├── adapters/
 │   ├── xcodebuild.py   → .xcodeproj / .xcworkspace (.xcresult via xcresulttool JSON)
@@ -55,15 +55,15 @@ your `.xcworkspace` or `.xcodeproj`):
 ```sh
 ./install.sh /path/to/YourApp
 cd /path/to/YourApp
-./validate quick
+./shipgate quick
 ```
 
-The script copies `validate`, the `ios_validate/` package, and
-`.claude/skills/ios-validate/SKILL.md`. It is safe to re-run: unchanged files
+The script copies `shipgate`, the `shipgate_core/` package, and
+`.claude/skills/shipgate/SKILL.md`. It is safe to re-run: unchanged files
 report `up to date`, and a file you have edited in the target repo is skipped
 with a warning — pass `--force` to overwrite it with this repo's version.
 
-`./validate` must run from the app repo root: it discovers the first
+`./shipgate` must run from the app repo root: it discovers the first
 `*.xcworkspace` (else `*.xcodeproj`) in the current directory.
 
 ### Pointing it at your scheme
@@ -73,13 +73,13 @@ the harness auto-detects it via `xcodebuild -list -json`. Otherwise, pick one
 of:
 
 ```sh
-export IOS_VALIDATE_SCHEME=YourScheme    # per-shell override
+export SHIPGATE_SCHEME=YourScheme    # per-shell override
 ```
 
-or edit the `CONFIG` block at the top of `./validate`:
+or edit the `CONFIG` block at the top of `./shipgate`:
 
 ```python
-SCHEME = "YourScheme"   # "" = $IOS_VALIDATE_SCHEME, else auto-detect
+SCHEME = "YourScheme"   # "" = $SHIPGATE_SCHEME, else auto-detect
 CONTAINER = ""          # path to .xcworkspace/.xcodeproj; "" = auto-discover
 DESTINATION = "generic/platform=iOS Simulator"
 MAX_ISSUES_SHOWN = 20
@@ -89,9 +89,9 @@ MAX_ISSUES_SHOWN = 20
 
 | Command | Stages | Use it |
 |---|---|---|
-| `./validate quick` | lint + build | After every Swift edit |
-| `./validate full` | lint + build + test | Before calling work done |
-| `./validate ui` | lint + build + test + snapshot | Before calling UI work done |
+| `./shipgate quick` | lint + build | After every Swift edit |
+| `./shipgate full` | lint + build + test | Before calling work done |
+| `./shipgate ui` | lint + build + test + snapshot | Before calling UI work done |
 
 A stage the detected adapter does not implement exits 2 with a message
 naming the adapter and stage (see the adapter table above); a failed build
@@ -108,7 +108,7 @@ one summary line:
 ```
 Sources/App/ContentView.swift:12:6: error: cannot find 'viewModel' in scope
 Sources/App/Model.swift:3:1: warning: initialization of immutable value 'x' was never used
-validate quick: FAIL — 1 error, 1 warning (build) — artifacts: /tmp/ios-validate/20260720-.../
+shipgate quick: FAIL — 1 error, 1 warning (build) — artifacts: /tmp/shipgate/20260720-.../
 ```
 
 The artifacts directory holds the full `build.log` and the `.xcresult`
@@ -147,10 +147,10 @@ PASS.
 
 ## Claude Code integration
 
-`.claude/skills/ios-validate/SKILL.md` is picked up automatically once copied
+`.claude/skills/shipgate/SKILL.md` is picked up automatically once copied
 into the app repo. It instructs the agent to:
 
-1. Run `./validate quick` after every Swift edit.
+1. Run `./shipgate quick` after every Swift edit.
 2. Run the highest implemented tier before claiming work is done.
 3. Never report work as done, fixed, or working while validation fails.
 4. Treat exit 2 as a harness problem to report, not a code result.
@@ -174,18 +174,18 @@ assumptions; the false-PASS guard above bounds the damage if one is wrong.
 
 Not in v1: the snapshot stage everywhere, the xcodebuild test stage
 (`build-for-testing` / `test-without-building`), and bazel execution — the
-adapter contract in `ios_validate/adapters/base.py` is where each lands.
+adapter contract in `shipgate_core/adapters/base.py` is where each lands.
 
 ## Developing the harness itself
 
 Parser and output contract are testable without Xcode:
 
 ```sh
-./validate quick --parse-fixture tests/fixtures/build-errors-3.json   # exit 1, 3 errors + 1 warning
-./validate quick --parse-fixture tests/fixtures/errors-25.json        # cap: 20 lines + "… and 5 more"
-./validate quick --parse-fixture tests/fixtures/clean.json            # exit 0, PASS
-./validate full  --parse-fixture tests/fixtures/xunit-failure.xml     # test-failure issue, exit 1
-./validate quick --dry-run                                            # prints the exact commands
+./shipgate quick --parse-fixture tests/fixtures/build-errors-3.json   # exit 1, 3 errors + 1 warning
+./shipgate quick --parse-fixture tests/fixtures/errors-25.json        # cap: 20 lines + "… and 5 more"
+./shipgate quick --parse-fixture tests/fixtures/clean.json            # exit 0, PASS
+./shipgate full  --parse-fixture tests/fixtures/xunit-failure.xml     # test-failure issue, exit 1
+./shipgate quick --dry-run                                            # prints the exact commands
 ```
 
 A fixture is `xcresulttool get build-results` JSON (object with

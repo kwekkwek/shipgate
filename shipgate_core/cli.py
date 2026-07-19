@@ -31,7 +31,7 @@ def run_fixture(path, tier, as_json, max_shown):
 
 def main(config):
     parser = argparse.ArgumentParser(
-        prog="validate",
+        prog="shipgate",
         description="Validation harness for iOS work. Exit codes: 0 pass, "
                     "1 validation failures, 2 harness/usage error.")
     parser.add_argument("tier", choices=sorted(TIERS, key=len),

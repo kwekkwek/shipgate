@@ -34,7 +34,7 @@ def build_result(tier, adapter, issues, notes, artifacts, failed=False,
 def summary_line(result):
     counts = result["counts"]
     if result["status"] == "pass" and counts["total"] == 0:
-        line = f"validate {result['tier']}: PASS"
+        line = f"shipgate {result['tier']}: PASS"
     else:
         sources = sorted({i["source"] for i in result["_all_issues"]}) or ["build"]
         parts = []
@@ -42,7 +42,7 @@ def summary_line(result):
             parts.append(f"{counts['errors']} error{'s' if counts['errors'] != 1 else ''}")
         if counts["warnings"]:
             parts.append(f"{counts['warnings']} warning{'s' if counts['warnings'] != 1 else ''}")
-        line = (f"validate {result['tier']}: {result['status'].upper()} — "
+        line = (f"shipgate {result['tier']}: {result['status'].upper()} — "
                 f"{', '.join(parts)} ({', '.join(sources)})")
     if result["status"] == "fail" and result["artifacts"]:
         line += f" — artifacts: {result['artifacts'].get('dir', '')}"
